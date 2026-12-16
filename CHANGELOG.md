@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Show errors from the main process on the DM console and player overlay in Tablelight's own words. Electron's "Error invoking remote method" prefix is now removed for every request, not only player messages.
+- Retry a save briefly when security, backup or indexing software is holding a save file. A save that still fails is explained in plain language, leaves the current save untouched and removes its temporary file.
+- Accept save files and backups that begin with a byte-order mark. Restoring a file that is not a Tablelight backup now says so instead of showing a JSON parser error.
+- Ignore display changes that arrive while the overlay or DM window is closing.
+- Update the Electron runtime from 44.3.0 to 44.13.0 and semver from 7.8.5 to 7.8.6 for their security fixes, and refresh build-tool dependencies in the lockfile. The app version and save format are unchanged.
+- Add the `window-errors` desktop scenario and reliability unit tests for the changes above.
+- Move the CI workflow to the Node 24 versions of the checkout, setup-node and upload-artifact actions (v6).
+- Remove completed plans and release-preparation records from `docs/`. Keep the hands-on checks that are still open in `docs/MANUAL_CHECKS.md`, add the 2.0.0 release notes, and shorten the roadmap to shipped features and open ideas.
+
 ## 2.0.0 — 2026-09-16
 
 - Finalize the 2.0.0 app and illustrated guide. Record the owner's explicit decision to proceed without installer, offline-reader and physical-TV checks; preserve their untested status and bind the release waiver to this version and PDF. Publication remains a separate step.

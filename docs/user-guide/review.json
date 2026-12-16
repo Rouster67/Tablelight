@@ -46,7 +46,7 @@
       "work/release-2.0-native-final.log",
       "work/release-2.0-finalization-unit.log"
     ],
-    "record": "docs/RELEASE_2.0.0.md",
+    "record": "docs/releases/2.0.0.md",
     "pdfChanged": true,
     "desktopChecksPassed": 288,
     "desktopScenariosPassed": 34,

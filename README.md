@@ -35,8 +35,7 @@ Download **Tablelight-Setup-[version]-x64.exe** from this repository's GitHub Re
 Connect the TV and choose **Windows + P → Extend**. Keep your DM browser and Tablelight on the laptop, and put your player map browser on the TV. In Tablelight, add characters, arrange their bubbles under **TV & layout**, and choose **Show TV overlay**.
 
 See [the user guide](docs/USER_GUIDE.md) for setup, library use, shortcuts, and backups. The
-current 2.0.0 release preparation and recorded owner waivers are in
-[release readiness](docs/RELEASE_2.0.0.md); it has not been published.
+current release is 2.0.0; see its [release notes](docs/releases/2.0.0.md).
 
 ## Run from source
 
@@ -78,7 +77,7 @@ The application is written in **JavaScript**, with **HTML** screens and **CSS** 
 
 See [architecture and save format](docs/ARCHITECTURE.md), [contributing](CONTRIBUTING.md), and [release instructions](docs/RELEASING.md).
 
-See the [roadmap](docs/ROADMAP.md) for proposed features, agreed designs, and local implementation progress. Roadmap entries do not assign release versions or dates.
+See the [roadmap](docs/ROADMAP.md) for what has shipped and the ideas still open, and [manual checks](docs/MANUAL_CHECKS.md) for the hands-on checks that have not been performed yet.
 
 ## Privacy and saves
 

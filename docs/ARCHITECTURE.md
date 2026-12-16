@@ -48,6 +48,10 @@ On Windows, `window-shape.js` converts each rotated HUD into horizontal rectangl
 
 Only the main process accesses the file system. `storage.js` writes a temporary file, flushes it, preserves a valid previous save, then renames the temporary file over the current save. On load, a corrupt current save falls back to the previous save with a warning. If both fail, they remain intact and the app reports an error.
 
+Security, backup and indexing tools can hold a Windows file open for a moment. Writing the temporary file, refreshing the previous save and the final rename each retry up to four times over about 300 ms when Windows reports `EPERM`, `EBUSY` or `EACCES`. A save that still fails removes its temporary file, leaves the current save untouched and reports a plain-language reason that keeps the original error code. Save files and restored backups may begin with a byte-order mark. `Store.readBackup` reports a file that is not JSON as not being a Tablelight backup instead of exposing a parser error.
+
+Electron prefixes every rejected request with `Error invoking remote method '<channel>': Error:`. The preload routes every exposed request through one wrapper that removes that prefix, so the DM console and the player overlay show the main process's own wording. The `window-errors` native scenario checks both windows.
+
 ## Shared library
 
 Save format version 11 keeps `library` and `conditionLibrary` alongside `characters` (active
@@ -528,8 +532,7 @@ The installed-update harness additionally checks format 11 passive/hybrid defini
 independent reminder and personal cost settings, local/unused passives, and HUD scale/rotation.
 It verifies replacement of an intentionally different old PDF and the installed Help-to-guide
 path before and after the update. Its viewer callback is simulated; interactive reader and
-offline installer checks are tracked separately in
-[the passive/guide release check record](PASSIVES_AND_GUIDE_RELEASE_CHECKS.md).
+offline installer checks are tracked separately in [manual checks](MANUAL_CHECKS.md).
 
 `installed-party-fixture.js` shares the synthetic party and its assertions between the real
 installer harness and `upgrade-data-native.js`. The latter uses two separate Electron processes
@@ -551,5 +554,5 @@ only a successful restore resets their session.
 The combined scenario records connected display bounds and scale factors, plus separate simulated
 1280 × 720, 1920 × 1080 and 2560 × 1440 viewports. It preserves saved HUD settings for mixed
 40–250% scales and five rotations. Interaction-mode changes keep the existing addition/removal
-of HUD editing controls; the inner collapsed bubble remains 78 × 78. Automated results and the
-remaining physical TV checklist are recorded in [the visual review](VISUAL_IMPROVEMENTS_REVIEW.md).
+of HUD editing controls; the inner collapsed bubble remains 78 × 78. The remaining physical TV
+checklist is in [manual checks](MANUAL_CHECKS.md).

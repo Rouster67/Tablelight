@@ -382,9 +382,11 @@ function displaysChanged() {
     !screen.getAllDisplays().some((d) => String(d.id) === state.settings.displayId)
   )
     setOverlay(false);
-  if (overlayVisible && overlay) overlay.setBounds(chosenDisplay().bounds);
+  if (overlayVisible && overlay && !overlay.isDestroyed())
+    overlay.setBounds(chosenDisplay().bounds);
   syncMessageOverlay(true);
-  if (controller) controller.webContents.send('display:changed', displays());
+  if (controller && !controller.isDestroyed())
+    controller.webContents.send('display:changed', displays());
 }
 function auth(event) {
   if (!controller || event.sender.id !== controller.webContents.id)
@@ -492,7 +494,7 @@ function registerIPC() {
       ![-1, 1].includes(command.direction)
     )
       throw new Error('Choose a party member and a valid HUD scroll control.');
-    if (overlay)
+    if (overlay && !overlay.isDestroyed())
       overlay.webContents.send('hud:scroll', {
         characterId: command.characterId,
         area: command.area,
@@ -598,7 +600,6 @@ function registerIPC() {
       filters: [{ name: 'Tablelight party backup', extensions: ['json'] }],
     });
     if (result.canceled) return null;
-    const file = result.filePaths[0];
-    return packImages(store.validate(JSON.parse(fs.readFileSync(file, 'utf8'))));
+    return packImages(store.readBackup(result.filePaths[0]));
   });
 }

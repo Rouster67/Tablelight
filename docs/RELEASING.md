@@ -1,9 +1,8 @@
 # Publishing Tablelight releases
 
-For the current 2.0.0 candidate, consult [release readiness](RELEASE_2.0.0.md) and
-[prepared release notes](RELEASE_NOTES_2.0.0.md). Its final guide review includes the owner's
-explicit waiver of installer, offline-reader and physical-TV checks. Those checks remain
-untested. Use the final files in `dist/`, not the earlier `dist/testing-*` candidates.
+The current release is 2.0.0. Each release's notes are kept in [releases/](releases/). The
+installer, offline-reader and physical-TV checks waived for 2.0.0 remain open in
+[MANUAL_CHECKS.md](MANUAL_CHECKS.md). That waiver does not carry over to a later release.
 
 Source changes and app releases are separate. Commit and push through GitHub Desktop, review
 GitHub's checks, and merge the feature PR into `main`. Publishing a GitHub Release is a later,
@@ -39,9 +38,9 @@ deliberate action; neither a push nor a merge installs an update on users' compu
    `.exe.blockmap`, and `latest.yml`. Never hand-edit checksums. Confirm the metadata version,
    installer filename, size, and SHA-512 digest match the uploaded file. Tablelight currently
    uses full downloads; retain the generated blockmap for the standard release artifact set.
-3. Add release notes and a link to the tagged source, and publish only after every asset is
-   attached. Mark it as the latest stable release. Do not replace the bytes of an already
-   published version; fix mistakes with a new version and build.
+3. Add the release notes drafted in `releases/X.Y.Z.md` and a link to the tagged source, and
+   publish only after every asset is attached. Mark it as the latest stable release. Do not
+   replace the bytes of an already published version; fix mistakes with a new version and build.
 4. Verify the published asset URLs and test an update from the previous installed release.
    Keep a source archive or tagged repository with dependencies and build instructions available.
 
@@ -113,8 +112,8 @@ If Windows Application Control blocks an unsigned test installer, record the fai
 leave the installer checks pending. Do not disable security controls, change the installer to
 evade the policy, or count a copied unpacked folder as an installation test. Resume the matrix
 on a Windows test environment whose policy permits the installer, or with an appropriately
-signed build. The current passive/guide verification record and manual checklist are in
-[PASSIVES_AND_GUIDE_RELEASE_CHECKS.md](PASSIVES_AND_GUIDE_RELEASE_CHECKS.md).
+signed build. The open installer, PDF reader and physical TV checklists are in
+[MANUAL_CHECKS.md](MANUAL_CHECKS.md).
 
 The regression also checks that command-line data deletion is rejected, including during updates;
 that update uninstalls retain their download cache; and that ordinary silent uninstalls remove

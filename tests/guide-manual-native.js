@@ -348,7 +348,7 @@ module.exports = async ({ app, controller, getOverlay, getState, screen, setOver
             encoding: 'utf8',
             windowsHide: true,
           }).trim(),
-          workingTree: 'Documentation and capture harness changes; application UI unchanged.',
+          workingTree: 'May include uncommitted changes; exact source hashes below.',
           window: { width: 1440, height: 1000 },
           displays: screen.getAllDisplays().map((d) => ({
             width: d.bounds.width,
