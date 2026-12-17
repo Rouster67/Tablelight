@@ -1,8 +1,8 @@
 {
   "fixture": "guide-manual-v1",
   "appVersion": "2.0.0",
-  "sourceRevision": "827c03e03bae4aee492c659b4ac2d796d8f35127",
-  "workingTree": "Documentation and capture harness changes; application UI unchanged.",
+  "sourceRevision": "d0776727df713c99c7bc2e5b52ca5552be686cc5",
+  "workingTree": "May include uncommitted changes; exact source hashes below.",
   "window": {
     "width": 1440,
     "height": 1000
@@ -409,7 +409,7 @@
     "interaction.css": "900e67482fcd0e7d71672a42967c7057bfe1c9cd1745ee829590b4020aeaf1f8",
     "library-ui.js": "27947fce37abbd31d740a553c719161f3ea4a3569ff91937461c1d14888867e9",
     "library.css": "23d38116b165c720ec4301185296f67a2bf6327a7aa45a640273902dbb0eca4e",
-    "main.js": "53f9561025b119e922a7683ad9531f92974ed23ba92bc96095619e2853c278fe",
+    "main.js": "f3abc6c42b81dffb7b05936bac8aee81b32842ce725a25cd5acd56d8fea8f2b5",
     "message-client.js": "48267598ebee3b3fce48fa1de3b64fd50db659cc7592c39fb22a628243cfcb21",
     "message-dm.js": "e997eb2d9def4c5647b7991a5e34416b978652dc0b3df9d448e8b6f79515e6eb",
     "message-overlay.js": "e16ea026397b5e2ba59c7cdd6d1537e16bc5b8dc024ec4e764e72b87bc3c8e7f",
@@ -418,7 +418,7 @@
     "overlay.html": "c4f695509e639407f74da588a87c7c4146aaf8cbce909a7ffb56df3bd155e9b6",
     "overlay.js": "1093f93c82e1f6a3bd07c825af04fcf683e65834a01a66e59744aa248c49cd35",
     "passives-ui.js": "b2a55facfef7e4ffb9bf33fddfb478ab4f71bab942ea706aebf0cfca6aed45e5",
-    "preload.js": "303ce240184fe1b55133c8300a609231e5fd03b1a97ca02b1e02c0ef30801724",
+    "preload.js": "984a5752478e2309ed1af4928bfea45569e8bd5772a68a9c82f0a2bfa6e8beaf",
     "resource-ui.js": "9fabbc42548cd72cd131e81481851dacd0229f37a893f93cca9269797880ef98",
     "roster-ui.js": "2dd012a70348c4d8cb1185ecb0100f4258da3237d5bef54747a81fcfac628a0f",
     "roster.css": "05631d9092a29fcb5498d9300af921103762ed3ee385c53e0478ef3a78373d42",
@@ -426,7 +426,7 @@
     "session.css": "7b80fe030433ceb65c01c49cf7e7433ddc2b71f050fb70ac418c8db1e57372af",
     "sidebar-ui.js": "76c37a50b94761f3ff829a7e1ec6a00fb28f4e88a005e95e89015beaf0b687e2",
     "sidebar.css": "09cd269a761095236fd46baf493cd5c63c5ea84860ca733dc0540221bce6155c",
-    "storage.js": "68fa10d397426ca3b51e8023994af5613cf688bdb37822714d3533cdbf25cf1b",
+    "storage.js": "08a888952e6fd1decd904e52212a08fb7ec026cd84c94f46af58e8b35fbd5069",
     "styles.css": "792d61ecabe3f14a7c06e5c63ff8ba432608714ad636f01967fb37dfd509660a",
     "update-adapter.js": "9f225979d19e1d2c92aaedff8c75370f6b6e0e5ceba64ff7557d8251611f39e1",
     "update-service.js": "1d09a84b12d645d498f24b453e641fdd1e5697987aaa4b10405788bfb869147f",

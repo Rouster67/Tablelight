@@ -15,6 +15,8 @@ module.exports = async function ({
   updateAdapter,
   guide,
 }) {
+  if (process.env.TABLELIGHT_TEST_SCENARIO === 'window-errors')
+    return require('./window-errors-native')({ app, controller, getOverlay, setOverlay, store });
   if (process.env.TABLELIGHT_TEST_SCENARIO === 'upgrade-data')
     return require('./upgrade-data-native')({
       app,

@@ -19,25 +19,34 @@ function unpackImages(value) {
     return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, unpackImages(v)]));
   return value;
 }
-if (process.type !== 'renderer') module.exports = { packImages, unpackImages };
+// Electron prefixes each rejected request with "Error invoking remote method '<channel>': Error: ".
+// Remove that transport detail so both screens show Tablelight's own wording.
+function cleanIpcMessage(message) {
+  return String(message ?? '').replace(/^Error invoking remote method '[^']*': (?:Error: )?/, '');
+}
+if (process.type !== 'renderer') module.exports = { packImages, unpackImages, cleanIpcMessage };
 else {
   const { contextBridge, ipcRenderer } = require('electron');
+  const invoke = (channel, ...args) =>
+    ipcRenderer.invoke(channel, ...args).catch((error) => {
+      throw new Error(cleanIpcMessage(error?.message));
+    });
   const invokeState = (channel, ...args) =>
-    ipcRenderer.invoke(channel, ...args.map((v) => packImages(v))).then(unpackImages);
+    invoke(channel, ...args.map((v) => packImages(v))).then(unpackImages);
   contextBridge.exposeInMainWorld('tablelight', {
     openGuide: (...args) => {
       if (args.length)
         return Promise.reject(new Error('The user guide control does not accept arguments.'));
-      return ipcRenderer.invoke('guide:open');
+      return invoke('guide:open');
     },
-    license: () => ipcRenderer.invoke('app:license'),
-    updateStatus: () => ipcRenderer.invoke('updates:status'),
-    setUpdateChecks: (enabled) => ipcRenderer.invoke('updates:enabled', enabled),
-    checkUpdates: () => ipcRenderer.invoke('updates:check'),
-    dismissUpdate: () => ipcRenderer.invoke('updates:dismiss'),
-    downloadUpdate: () => ipcRenderer.invoke('updates:download'),
-    cancelUpdate: () => ipcRenderer.invoke('updates:cancel'),
-    releasePage: () => ipcRenderer.invoke('updates:release-page'),
+    license: () => invoke('app:license'),
+    updateStatus: () => invoke('updates:status'),
+    setUpdateChecks: (enabled) => invoke('updates:enabled', enabled),
+    checkUpdates: () => invoke('updates:check'),
+    dismissUpdate: () => invoke('updates:dismiss'),
+    downloadUpdate: () => invoke('updates:download'),
+    cancelUpdate: () => invoke('updates:cancel'),
+    releasePage: () => invoke('updates:release-page'),
     onUpdates: (callback) => {
       const listener = (_event, value) => callback(value);
       ipcRenderer.on('updates:state', listener);
@@ -47,10 +56,10 @@ else {
     save: (state) => invokeState('party:save', state),
     changeParty: (value) => invokeState('party:change', value),
     undo: () => invokeState('party:undo'),
-    flush: () => ipcRenderer.invoke('party:flush'),
-    messages: () => ipcRenderer.invoke('messages:snapshot'),
-    messageCommand: (request) => ipcRenderer.invoke('messages:command', request),
-    messageBody: (request) => ipcRenderer.invoke('messages:body', request),
+    flush: () => invoke('party:flush'),
+    messages: () => invoke('messages:snapshot'),
+    messageCommand: (request) => invoke('messages:command', request),
+    messageBody: (request) => invoke('messages:body', request),
     onMessages: (callback) => {
       const listener = (_event, value) => callback(value);
       ipcRenderer.on('messages:state', listener);
@@ -62,11 +71,11 @@ else {
       ipcRenderer.on('approval:state', listener);
       return () => ipcRenderer.removeListener('approval:state', listener);
     },
-    displays: () => ipcRenderer.invoke('display:list'),
-    overlay: (options) => ipcRenderer.invoke('display:overlay', options),
+    displays: () => invoke('display:list'),
+    overlay: (options) => invoke('display:overlay', options),
     hudCommand: (command) => invokeState('hud:command', command),
-    searchConditions: (query) => ipcRenderer.invoke('hud:conditions', query),
-    scrollHud: (command) => ipcRenderer.invoke('hud:scroll', command),
+    searchConditions: (query) => invoke('hud:conditions', query),
+    scrollHud: (command) => invoke('hud:scroll', command),
     onHudScroll: (callback) => {
       const listener = (_event, value) => callback(value);
       ipcRenderer.on('hud:scroll', listener);
@@ -86,9 +95,9 @@ else {
       ipcRenderer.on('hud:request', listener);
       return () => ipcRenderer.removeListener('hud:request', listener);
     },
-    avatar: () => ipcRenderer.invoke('file:avatar'),
-    abilityIcon: () => ipcRenderer.invoke('file:ability-icon'),
-    exportParty: () => ipcRenderer.invoke('file:export'),
+    avatar: () => invoke('file:avatar'),
+    abilityIcon: () => invoke('file:ability-icon'),
+    exportParty: () => invoke('file:export'),
     importParty: () => invokeState('file:import'),
     onState: (callback) => {
       const listener = (_event, value) => callback(unpackImages(value));

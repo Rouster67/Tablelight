@@ -1,11 +1,13 @@
 # Offline illustrated manual
 
-The final PDF contains the complete 17-chapter manuscript for Tablelight 2.0.0.
+The PDF contains the complete 17-chapter manuscript for Tablelight 2.0.0. `manifest.json` states
+whether the current PDF is a draft or final. The approval and waivers in `review.json` apply only
+to the released 2.0.0 PDF, not to a draft rebuilt after it.
 It covers the entire interface with a first-session
 walkthrough, field tables, focused procedures, examples, real screenshots and troubleshooting.
 The package and guide both identify version 2.0.0. The owner explicitly waived the installer,
 remaining offline/two-reader and physical-TV checks. The review records that decision separately
-from passed checks and binds it to this exact version and PDF.
+from passed checks and binds it to that exact version and PDF.
 
 ## Edit and capture
 
